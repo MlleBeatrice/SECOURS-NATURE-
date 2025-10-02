@@ -1,0 +1,1959 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECOURS NATURE ONG - Conservons la biodiversité</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #228B22;
+            --orange-accent: #FF8C00;
+            --white: #FFFFFF;
+            --dark-gray: #333333;
+            --light-green: #90EE90;
+            --light-gray: #f8f9fa;
+            --gradient-green: linear-gradient(135deg, #228B22, #32CD32);
+            --gradient-orange: linear-gradient(135deg, #FF8C00, #FFA500);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            overflow-x: hidden;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER ET NAVIGATION */
+        .header {
+            background: var(--gradient-green);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header.scrolled {
+            background: rgba(34, 139, 34, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+         .logo {
+            display: flex;
+            align-items: right;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin-right: 5px;
+            margin-top: 2px;
+            background: url('logo-removebg-preview.png') center/contain no-repeat;
+            border-radius: 00%;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: double;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(34, 139, 34, 0.7), rgba(255, 140, 0, 0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="1000,100 1000,0 0,100"/></svg>') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="%23ffffff" opacity="0.1"><polygon points="1000,100 1000,0 0,100"/></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 2;
+            animation: heroFadeIn 2s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInDown 1.5s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: slideInUp 1.8s ease-out;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 2.2s ease-out;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-orange);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* COMPTEURS D'IMPACT */
+        .impact-counter {
+            background: var(--white);
+            padding: 60px 20px;
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .counter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .counter-item {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            background: var(--light-gray);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .counter-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-green);
+            transition: all 0.5s ease;
+        }
+
+        .counter-item:hover::before {
+            left: 0;
+        }
+
+        .counter-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .counter-label {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+
+        /* SECTIONS PRINCIPALES */
+        section {
+            padding: 80px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-orange);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            opacity: 0.8;
+        }
+
+        /* GRID LAYOUTS */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-green);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--white);
+            font-size: 1.8rem;
+        }
+
+        .card h3 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* SECTION À PROPOS */
+        .about {
+            background: var(--light-gray);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .highlight {
+            color: var(--orange-accent);
+            font-weight: bold;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ACTIONS ET PROJETS */
+        .actions {
+            background: var(--white);
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .project-image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--gradient-orange);
+            color: var(--white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        /* COMMENT AIDER */
+        .help {
+            background: var(--gradient-green);
+            color: var(--white);
+        }
+
+        .help .section-title h2,
+        .help .section-title p {
+            color: var(--white);
+        }
+
+        .help-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+        }
+
+        .help-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* FORMULAIRE DE CONTACT */
+        .contact {
+            background: var(--light-gray);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--light-gray);
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            margin-right: 20px;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark-gray);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(34, 139, 34, 0.1);
+        }
+
+        /* NEWSLETTER */
+        .newsletter {
+            background: var(--gradient-orange);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+
+        .newsletter-form button {
+            padding: 15px 30px;
+            background: var(--white);
+            color: var(--orange-accent);
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--orange-accent);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--orange-accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient-orange);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            opacity: 0.7;
+        }
+
+        /* ANIMATIONS */
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--primary-green);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center;
+                padding-top: 50px;
+                transition: left 0.3s ease;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .grid-2,
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+
+            .counter-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .counter-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-container {
+                padding: 0 15px;
+            }
+
+            section {
+                padding: 60px 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;    
+            background-color: rgba(0,0,0,0.8);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            overflow-y: auto;
+            animation: modalSlideIn 0.4s ease;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .close:hover {
+            color: var(--primary-green);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* UTILITAIRES */
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 20px; }
+        .mt-20 { margin-top: 20px; }
+        .hidden { display: none; }
+
+        /* SMOOTH SCROLL */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* LOADING ANIMATION */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+    <script>
+    // Token CSRF
+    const csrfToken = '<?php require_once "config.php"; echo generateCSRFToken(); ?>';
+</script>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#accueil" class="logo">
+                
+            </a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#actions">Nos Actions</a></li>
+                    <li><a href="#aider">Comment Aider</a></li>
+                    <li><a href="#actualites">Actualités</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-toggle" id="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION --> ,1
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>Conservons la biodiversité</h1>
+            <p class="hero-subtitle">
+                Ensemble, protégeons les espèces en voie de disparition et préservons notre patrimoine naturel pour les générations futures
+            </p>
+            <div class="cta-buttons">
+            <a href="https://wa.me/22901675357190?text=Bonjour%20SECOURS%20NATURE%20ONG,%20je%20souhaite%20faire%20un%20don" 
+                class="btn btn-primary" 
+                target="_blank">
+               <i class="fab fa-whatsapp"></i>
+                Faire un don via WhatsApp
+            </a>
+                <a href="#benevole" class="btn btn-secondary">
+                    <i class="fas fa-hands-helping"></i>
+                    Devenir bénévole
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPTEURS D'IMPACT -->
+    <section class="impact-counter">
+        <div class="counter-container">
+            <div class="counter-item fade-in-on-scroll">
+                <span class="counter-number" data-target="500">0</span>
+                <span class="counter-label">Animaux protégés</span>
+            </div>
+            <div class="counter-item fade-in-on-scroll">
+                <span class="counter-number" data-target="25">0</span>
+                <span class="counter-label">Projets réalisés</span>
+            </div>
+            <div class="counter-item fade-in-on-scroll">
+                <span class="counter-number" data-target="1200">0</span>
+                <span class="counter-label">Personnes sensibilisées</span>
+            </div>
+            <div class="counter-item fade-in-on-scroll">
+                <span class="counter-number" data-target="15">0</span>
+                <span class="counter-label">Espèces sauvées</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION À PROPOS -->
+    <section id="apropos" class="about">
+        <div class="container">
+            <div class="section-title fade-in-on-scroll">
+                <h2>À Propos de Secours Nature</h2>
+                <p>Une ONG dédiée à la préservation de la biodiversité au Bénin et au-delà</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text fade-in-on-scroll">
+                    <p>
+                        <strong>SECOURS NATURE ONG</strong> est une organisation non gouvernementale créée en 2024 au Bénin, 
+                        dédiée à la <span class="highlight">préservation, conservation durable et valorisation de la biodiversité</span>.
+                    </p>
+                    <p>
+                        Notre approche intégrée combine sensibilisation, recherche scientifique, éducation environnementale, 
+                        et actions concrètes sur le terrain pour protéger les espèces menacées et leurs habitats naturels.
+                    </p>
+                    <p>
+                        Basée à Bohicon dans le département du Zou, notre ONG travaille en collaboration avec les communautés locales, 
+                        les institutions scientifiques et les partenaires internationaux pour <span class="highlight">renforcer l'impact 
+                        de nos actions de conservation</span>.
+                    </p>
+                    <div class="mt-20">
+                        <a href="#contact" class="btn btn-primary">En savoir plus</a>
+                    </div>
+                </div>
+                <div class="about-image fade-in-on-scroll">
+                    <img src="img1.jpg" alt="Biodiversité africaine">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOS ACTIONS -->
+    <section id="actions" class="actions">
+        <div class="container">
+            <div class="section-title fade-in-on-scroll">
+                <h2>Nos Actions</h2>
+                <p>Découvrez nos projets concrets pour la conservation de la biodiversité</p>
+            </div>
+            
+            <div class="grid-3">
+                <!-- Conservation d'espèces -->
+                <div class="project-card fade-in-on-scroll">
+                    <div class="project-image">
+                        <img src="img2.jpg" alt="Conservation des espèces">
+                        <div class="project-badge">En cours</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Conservation des espèces menacées</h3>
+                        <p>Programme de recherche et de protection des espèces en voie de disparition, incluant la reproduction et la réintroduction dans leurs habitats naturels.</p>
+                        <a href="#" class="btn btn-primary mt-20" onclick="openModal('conservation-modal')">
+                            <i class="fas fa-info-circle"></i>
+                            En savoir plus
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sensibilisation -->
+                <div class="project-card fade-in-on-scroll">
+                    <div class="project-image">
+                        <img src="img3.jpg" alt="Sensibilisation scolaire">
+                        <div class="project-badge">Permanent</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Sensibilisation et éducation</h3>
+                        <p>Campagnes de sensibilisation, ateliers éducatifs et programmes scolaires pour promouvoir l'écocitoyenneté et la protection de l'environnement.</p>
+                        <a href="#" class="btn btn-primary mt-20" onclick="openModal('education-modal')">
+                            <i class="fas fa-info-circle"></i>
+                            En savoir plus
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Écotourisme -->
+                <div class="project-card fade-in-on-scroll">
+                    <div class="project-image">
+                        <img src="img4.jpg" alt="Écotourisme">
+                        <div class="project-badge">Saisonnier</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Écotourisme pédagogique</h3>
+                        <p>Organisation de sorties écotouristiques et pédagogiques pour la découverte de la nature, destinées aux jeunes élèves, étudiants et particuliers.</p>
+                        <a href="#" class="btn btn-primary mt-20" onclick="openModal('ecotourisme-modal')">
+                            <i class="fas fa-info-circle"></i>
+                            En savoir plus
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recherche scientifique -->
+                <div class="project-card fade-in-on-scroll">
+                    <div class="project-image">
+                        <img src="img5.jpg" alt="Recherche scientifique">
+                        <div class="project-badge">Recherche</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Recherche scientifique</h3>
+                        <p>Études approfondies sur les espèces menacées et leurs habitats pour élaborer des stratégies de conservation efficaces et innovantes.</p>
+                        <a href="#" class="btn btn-primary mt-20" onclick="openModal('recherche-modal')">
+                            <i class="fas fa-info-circle"></i>
+                            En savoir plus
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Réserves naturelles -->
+                <div class="project-card fade-in-on-scroll">
+                    <div class="project-image">
+                        <img src="img6.jpg" alt="Réserves naturelles">
+                        <div class="project-badge">Planifié</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Création de réserves</h3>
+                        <p>Mise en place de réserves naturelles et surveillance des populations d'espèces en danger pour assurer leur protection à long terme.</p>
+                        <a href="#" class="btn btn-primary mt-20" onclick="openModal('reserves-modal')">
+                            <i class="fas fa-info-circle"></i>
+                            En savoir plus
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Lutte contre criminalité -->
+                <div class="project-card fade-in-on-scroll">
+                    <div class="project-image">
+                        <img src="img7.jpg" alt="Lutte contre braconnage">
+                        <div class="project-badge">Urgent</div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Lutte contre les crimes environnementaux</h3>
+                        <p>Soutien aux communautés locales pour développer des pratiques durables et lutter contre le braconnage et les crimes environnementaux.</p>
+                        <a href="#" class="btn btn-primary mt-20" onclick="openModal('lutte-modal')">
+                            <i class="fas fa-info-circle"></i>
+                            En savoir plus
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMMENT AIDER -->
+    <section id="aider" class="help">
+        <div class="container">
+            <div class="section-title fade-in-on-scroll">
+                <h2>Comment nous aider</h2>
+                <p>Rejoignez notre mission de conservation de la biodiversité</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="card help-card fade-in-on-scroll">
+                    <div class="card-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Faire un don</h3>
+                    <p>Soutenez financièrement nos projets de conservation et de sensibilisation. Chaque contribution compte pour protéger la biodiversité.</p>
+                    <a href="#" class="btn btn-secondary mt-20" onclick="openModal('don-modal')">
+                        <i class="fas fa-heart"></i>
+                        Donner maintenant
+                    </a>
+                </div>
+                
+                <div class="card help-card fade-in-on-scroll">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Devenir bénévole</h3>
+                    <p>Rejoignez notre équipe de bénévoles passionnés et participez directement aux actions de terrain et de sensibilisation.</p>
+                    <a href="#" class="btn btn-secondary mt-20" onclick="openModal('benevole-modal')">
+                        <i class="fas fa-hands-helping"></i>
+                        S'engager
+                    </a>
+                </div>
+                
+                <div class="card help-card fade-in-on-scroll">
+                    <div class="card-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Partenariat</h3>
+                    <p>Entreprises, institutions, ONG : collaborons ensemble pour amplifier l'impact de nos actions environnementales.</p>
+                    <a href="#contact" class="btn btn-secondary mt-20">
+                        <i class="fas fa-envelope"></i>
+                        Nous contacter
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTUALITÉS -->
+    <section id="actualites" class="actions">
+        <div class="container">
+            <div class="section-title fade-in-on-scroll">
+                <h2>Actualités</h2>
+                <p>Suivez nos dernières actions et découvertes</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="card fade-in-on-scroll">
+                    <div class="card-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Lancement officiel de l'ONG</h3>
+                    <p><small><i class="fas fa-calendar"></i> 30 juillet 2024</small></p>
+                    <p>SECOURS NATURE ONG a été officiellement créée à Bohicon avec pour mission la conservation de la biodiversité au Bénin.</p>
+                </div>
+                
+                <div class="card fade-in-on-scroll">
+                    <div class="card-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Première campagne de sensibilisation</h3>
+                    <p><small><i class="fas fa-calendar"></i> Septembre 2024</small></p>
+                    <p>Lancement de notre programme d'éducation environnementale dans les écoles primaires de la région du Zou.</p>
+                </div>
+                
+                <div class="card fade-in-on-scroll">
+                    <div class="card-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Étude sur les espèces locales</h3>
+                    <p><small><i class="fas fa-calendar"></i> En cours</small></p>
+                    <p>Recensement et étude des espèces menacées dans la région pour établir notre plan d'action prioritaire.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Restez informé de nos actions</h2>
+            <p>Inscrivez-vous à notre newsletter pour recevoir nos dernières nouvelles</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="Votre adresse email" required>
+                <button type="submit">
+                    <i class="fas fa-paper-plane"></i>
+                    S'inscrire
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title fade-in-on-scroll">
+                <h2>Contactez-nous</h2>
+                <p>N'hésitez pas à nous contacter pour plus d'informations</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info fade-in-on-scroll">
+                    <h3>Informations de contact</h3>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Quartier Sèmè, Bohicon<br>Département du Zou, Bénin<br>O2BP 556/ZAKPO</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Téléphones</h4>
+                            <p>+229 01 67 53 57 19<br>+229 01 95 48 62 31<br>+229 01 97 22 67 50</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>secoursnatureong@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Horaires</h4>
+                            <p>Lundi - Vendredi: 8h00 - 17h00<br>Samedi: 8h00 - 12h00</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form action="https://formsubmit.co/segniagbetobeatrice1@gmail.com" method="POST" class="card fade-in-on-scroll" onsubmit="sendMessage(event)">
+                    <h3>Envoyez-nous un message</h3>
+                    
+                    <div class="form-group">
+                        <label for="name">Nom complet *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Sujet *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Choisir un sujet</option>
+                            <option value="information">Demande d'information</option>
+                            <option value="benevole">Devenir bénévole</option>
+                            <option value="don">Faire un don</option>
+                            <option value="partenariat">Partenariat</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Votre message..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        Envoyer le message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SECOURS NATURE ONG</h3>
+                <p>Organisation non gouvernementale dédiée à la préservation de la biodiversité au Bénin et au-delà.</p>
+                <p><strong>Slogan:</strong> "Conservons la biodiversité"</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#apropos">À propos</a></li>
+                    <li><a href="#actions">Nos actions</a></li>
+                    <li><a href="#aider">Comment aider</a></li>
+                    <li><a href="#actualites">Actualités</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Nos actions</h3>
+                <ul>
+                    <li><a href="#">Conservation d'espèces</a></li>
+                    <li><a href="#">Sensibilisation</a></li>
+                    <li><a href="#">Recherche scientifique</a></li>
+                    <li><a href="#">Écotourisme</a></li>
+                    <li><a href="#">Lutte contre le braconnage</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Bohicon, Zou, Bénin</li>
+                    <li><i class="fas fa-phone"></i> +229 01 67 53 57 19</li>
+                    <li><i class="fas fa-envelope"></i> secoursnatureong@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 SECOURS NATURE ONG. Tous droits réservés. | Créé avec passion pour la biodiversité</p>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <!-- Modal Don -->
+    <div id="don-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('don-modal')">&times;</span>
+            <h2><i class="fas fa-heart"></i> Faire un don</h2>
+            <p>Votre don nous permet de financer nos projets de conservation et de sensibilisation.</p>
+            
+            <form onsubmit="processDonation(event)">
+                <div class="form-group">
+                    <label>Montant du don (FCFA)</label>
+                    <select name="amount">
+                        <option value="10000">10 000 FCFA</option>
+                        <option value="25000">25 000 FCFA</option>
+                        <option value="50000">50 000 FCFA</option>
+                        <option value="100000">100 000 FCFA</option>
+                        <option value="custom">Autre montant</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-credit-card"></i>
+                    Procéder au paiement
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Bénévole -->
+    <div id="benevole-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('benevole-modal')">&times;</span>
+            <h2><i class="fas fa-users"></i> Devenir bénévole</h2>
+            <p>Rejoignez notre équipe de bénévoles passionnés de conservation.</p>
+            
+            <form onsubmit="submitVolunteer(event)">
+                <div class="form-group">
+                    <label>Nom complet *</label>
+                    <input type="text" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Téléphone *</label>
+                    <input type="tel" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Domaine d'expertise</label>
+                    <select name="expertise">
+                        <option value="">Choisir...</option>
+                        <option value="biologie">Biologie</option>
+                        <option value="education">Éducation</option>
+                        <option value="communication">Communication</option>
+                        <option value="informatique">Informatique</option>
+                        <option value="gestion">Gestion</option>
+                        <option value="autre">Autre</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Disponibilité</label>
+                    <select name="availability">
+                        <option value="weekend">Week-ends</option>
+                        <option value="evenings">Soirées</option>
+                        <option value="flexible">Flexible</option>
+                        <option value="fulltime">Temps plein</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Motivation</label>
+                    <textarea rows="4" placeholder="Pourquoi souhaitez-vous rejoindre notre équipe ?"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check"></i>
+                    Envoyer ma candidature
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Autres modals pour les projets -->
+    <div id="conservation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('conservation-modal')">&times;</span>
+            <h2><i class="fas fa-paw"></i> Conservation des espèces menacées</h2>
+            <p>Notre programme de conservation vise à protéger les espèces en voie de disparition au Bénin.</p>
+            <h3>Objectifs :</h3>
+            <ul>
+                <li>Identification et recensement des espèces menacées</li>
+                <li>Programmes de reproduction en captivité</li>
+                <li>Réintroduction dans les habitats naturels</li>
+                <li>Surveillance et suivi des populations</li>
+                <li>Restauration des écosystèmes dégradés</li>
+            </ul>
+            <p><strong>Espèces ciblées :</strong> Éléphants, panthères, hippopotames, tortues marines, et diverses espèces d'oiseaux endémiques.</p>
+        </div>
+    </div>
+
+    <div id="education-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('education-modal')">&times;</span>
+            <h2><i class="fas fa-graduation-cap"></i> Sensibilisation et éducation</h2>
+            <p>Notre programme éducatif vise à sensibiliser les communautés à l'importance de la biodiversité.</p>
+            <h3>Actions :</h3>
+            <ul>
+                <li>Ateliers dans les écoles primaires et secondaires</li>
+                <li>Formation des enseignants</li>
+                <li>Création de matériels didactiques</li>
+                <li>Documentaires audiovisuels</li>
+                <li>Événements communautaires</li>
+                <li>Campagnes de sensibilisation publique</li>
+            </ul>
+            <p><strong>Public cible :</strong> Plus de 10 000 élèves et 500 enseignants par an.</p>
+        </div>
+    </div>
+
+    <div id="ecotourisme-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ecotourisme-modal')">&times;</span>
+            <h2><i class="fas fa-binoculars"></i> Écotourisme pédagogique</h2>
+            <p>Découvrez la richesse de la biodiversité béninoise à travers nos sorties éducatives.</p>
+            <h3>Nos offres :</h3>
+            <ul>
+                <li>Visites guidées des réserves naturelles</li>
+                <li>Observation des oiseaux</li>
+                <li>Découverte de la faune aquatique</li>
+                <li>Randonnées botaniques</li>
+                <li>Ateliers pratiques sur le terrain</li>
+                <li>Camps de vacances écologiques</li>
+            </ul>
+            <p><strong>Tarifs :</strong> À partir de 5 000 FCFA par personne (étudiants: -50%)</p>
+        </div>
+    </div>
+
+    <div id="recherche-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('recherche-modal')">&times;</span>
+            <h2><i class="fas fa-microscope"></i> Recherche scientifique</h2>
+            <p>Nos recherches contribuent à une meilleure compréhension des écosystèmes béninois.</p>
+            <h3>Domaines de recherche :</h3>
+            <ul>
+                <li>Écologie comportementale des primates</li>
+                <li>Impact du changement climatique</li>
+                <li>Dynamique des populations</li>
+                <li>Génétique de la conservation</li>
+                <li>Ethnobiologie et savoirs traditionnels</li>
+                <li>Restauration écologique</li>
+            </ul>
+            <p><strong>Partenaires :</strong> Universités nationales et internationales, instituts de recherche.</p>
+        </div>
+    </div>
+
+    <div id="reserves-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('reserves-modal')">&times;</span>
+            <h2><i class="fas fa-tree"></i> Création de réserves naturelles</h2>
+            <p>Nous travaillons à l'établissement d'aires protégées pour préserver la biodiversité.</p>
+            <h3>Projets en cours :</h3>
+            <ul>
+                <li>Réserve communautaire du Zou (500 hectares)</li>
+                <li>Sanctuaire des tortues marines (côte atlantique)</li>
+                <li>Corridor écologique inter-parcs</li>
+                <li>Zone de protection des primates</li>
+                <li>Réserve ornithologique des zones humides</li>
+            </ul>
+            <p><strong>Objectif 2025 :</strong> 2 000 hectares sous protection communautaire.</p>
+        </div>
+    </div>
+
+    <div id="lutte-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('lutte-modal')">&times;</span>
+            <h2><i class="fas fa-shield-alt"></i> Lutte contre les crimes environnementaux</h2>
+            <p>Nous combattons le braconnage et soutenons les pratiques durables.</p>
+            <h3>Actions :</h3>
+            <ul>
+                <li>Formation des éco-gardes communautaires</li>
+                <li>Surveillance participative</li>
+                <li>Alternatives économiques au braconnage</li>
+                <li>Sensibilisation juridique</li>
+                <li>Partenariat avec les forces de l'ordre</li>
+                <li>Système d'alerte communautaire</li>
+            </ul>
+            <p><strong>Impact :</strong> Réduction de 60% du braconnage dans nos zones d'intervention.</p>
+        </div>
+    </div>
+
+    <script>
+        // Navigation mobile
+        document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+        });
+
+        // Header au scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Animation au scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in-on-scroll');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Compteurs animés
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-number');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const count = parseInt(counter.innerText);
+                const increment = target / 200;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounters(), 10);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+
+        // Démarrer l'animation des compteurs quand ils sont visibles
+        function startCounters() {
+            const counterSection = document.querySelector('.impact-counter');
+            const rect = counterSection.getBoundingClientRect();
+            if (rect.top <= window.innerHeight && rect.bottom >= 0) {
+                animateCounters();
+                window.removeEventListener('scroll', startCounters);
+            }
+        }
+
+        window.addEventListener('scroll', startCounters);
+
+        // Smooth scroll pour les liens de navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Fermer le menu mobile si ouvert
+                    const navMenu = document.getElementById('nav-menu');
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+
+        // Gestion des modals
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Fermer modal en cliquant à l'extérieur
+        window.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Fermer modal avec la touche Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Fonctions pour les formulaires
+        async function sendMessage(event) {
+        event.preventDefault();
+             const form = event.target;
+    const button = form.querySelector('button[type="submit"]');
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<span class="loading"></span> Envoi...';
+    button.disabled = true;
+    
+    const formData = new FormData(form);
+    formData.append('csrf_token', csrfToken);
+    
+    try {
+        const response = await fetch('contact_handler.php', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification(data.message, 'success');
+            form.reset();
+        } else {
+            showNotification(data.message, 'error');
+        }
+    } catch (error) {
+        showNotification('Erreur de connexion. Veuillez réessayer.', 'error');
+    } finally {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }
+}
+
+
+        async function subscribeNewsletter(event) {
+    event.preventDefault();
+    const form = event.target;
+    const email = form.querySelector('input[type="email"]').value;
+    const button = form.querySelector('button');
+    const originalText = button.innerHTML;
+    
+    button.innerHTML = '<span class="loading"></span> Inscription...';
+    button.disabled = true;
+    
+    const formData = new FormData();
+    formData.append('email', email);
+    
+    try {
+        const response = await fetch('newsletter_handler.php', {
+            method: 'POST',
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification(data.message, 'success');
+            form.reset();
+        } else {
+            showNotification(data.message, 'error');
+        }
+    } catch (error) {
+        showNotification('Erreur de connexion.', 'error');
+    } finally {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }
+}
+        function processDonation(event) {
+            event.preventDefault();
+            const form = event.target;
+            const button = form.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<span class="loading"></span> Redirection...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                alert('Redirection vers la plateforme de paiement sécurisée...\n(Fonctionnalité à intégrer avec un service de paiement)');
+                button.innerHTML = originalText;
+                button.disabled = false;
+                closeModal('don-modal');
+            }, 2000);
+        }
+
+        function submitVolunteer(event) {
+            event.preventDefault();
+            const form = event.target;
+            const button = form.querySelector('button[type="submit"]');
+            const originalText = button.innerHTML;
+            
+            button.innerHTML = '<span class="loading"></span> Envoi...';
+            button.disabled = true;
+            
+            setTimeout(() => {
+                alert('Votre candidature a été envoyée avec succès !\nNous vous contacterons très bientôt pour la suite du processus.');
+                form.reset();
+                button.innerHTML = originalText;
+                button.disabled = false;
+                closeModal('benevole-modal');
+            }, 2000);
+        }
+
+        // Gestion du changement de montant personnalisé pour les dons
+        document.addEventListener('change', function(event) {
+            if (event.target.name === 'amount' && event.target.value === 'custom') {
+                const customInput = document.createElement('input');
+                customInput.type = 'number';
+                customInput.name = 'custom_amount';
+                customInput.placeholder = 'Montant en FCFA';
+                customInput.required = true;
+                customInput.min = '1000';
+                customInput.style.marginTop = '10px';
+                
+                event.target.parentNode.appendChild(customInput);
+            } else if (event.target.name === 'amount' && event.target.value !== 'custom') {
+                const existingCustomInput = event.target.parentNode.querySelector('input[name="custom_amount"]');
+                if (existingCustomInput) {
+                    existingCustomInput.remove();
+                }
+            }
+        });
+
+        // Animation d'entrée pour les éléments
+        function initAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', function() {
+            initAnimations();
+            animateOnScroll();
+            
+            // Animation d'entrée pour le hero
+            setTimeout(() => {
+                const heroContent = document.querySelector('.hero-content');
+                if (heroContent) {
+                    heroContent.style.opacity = '1';
+                    heroContent.style.transform = 'translateY(0)';
+                }
+            }, 500);
+        });
+
+        // Préloader simple
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+
+        // Fonction pour copier le numéro de téléphone ou email
+        function copyToClipboard(text, type) {
+            navigator.clipboard.writeText(text).then(function() {
+                // Créer une notification temporaire
+                const notification = document.createElement('div');
+                notification.textContent = `${type} copié dans le presse-papiers !`;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    background: var(--primary-green);
+                    color: white;
+                    padding: 10px 20px;
+                    border-radius: 5px;
+                    z-index: 9999;
+                    font-size: 14px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.remove();
+                }, 3000);
+            });
+        }
+
+        // Ajouter des événements de clic pour copier les informations de contact
+        document.addEventListener('click', function(event) {
+            if (event.target.closest('.contact-item')) {
+                const contactItem = event.target.closest('.contact-item');
+                const icon = contactItem.querySelector('i');
+                
+                if (icon.classList.contains('fa-phone')) {
+                    const phone = contactItem.textContent.match(/\+229 \d{2} \d{2} \d{2} \d{2} \d{2}/);
+                    if (phone) {
+                        copyToClipboard(phone[0], 'Numéro de téléphone');
+                    }
+                } else if (icon.classList.contains('fa-envelope')) {
+                    copyToClipboard('secoursnatureong@gmail.com', 'Email');
+                }
+            }
+        });
+
+        // Effet parallaxe léger sur le hero
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Validation en temps réel des formulaires
+        function setupFormValidation() {
+            const inputs = document.querySelectorAll('input[required], textarea[required], select[required]');
+            
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() === '') {
+                        this.style.borderColor = '#ff4757';
+                    } else {
+                        this.style.borderColor =  getComputedStyle(document.documentElement).getPropertyValue('--primary-green');
+                    }
+                });
+                
+                input.addEventListener('input', function() {
+                        if (this.value.trim() !== '') {
+                            this.style.borderColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-green');
+                        }
+                });
+            });
+        }
+
+        // Initialiser la validation des formulaires
+        document.addEventListener('DOMContentLoaded', setupFormValidation);
+
+        // Fonction pour afficher/masquer les détails des projets
+        function toggleProjectDetails(projectId) {
+            const details = document.getElementById(projectId);
+            if (details.style.display === 'none' || details.style.display === '') {
+                details.style.display = 'block';
+                details.style.animation = 'fadeInUp 0.5s ease';
+            } else {
+                details.style.display = 'none';
+            }
+        }
+
+        // Système de notification
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'}"></i>
+                <span>${message}</span>
+                <button onclick="this.parentElement.remove()" class="notification-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            // Ajouter les styles pour les notifications
+            if (!document.querySelector('#notification-styles')) {
+                const styles = document.createElement('style');
+                styles.id = 'notification-styles';
+                styles.textContent = `
+                    .notification {
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: white;
+                        padding: 15px 20px;
+                        border-radius: 8px;
+                        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+                        z-index: 9999;
+                        display: flex;
+                        align-items: center;
+                        gap: 10px;
+                        max-width: 400px;
+                        animation: slideInRight 0.3s ease;
+                        border-left: 4px solid var(--primary-green);
+                    }
+                    
+                    .notification.error {
+                        border-left-color: #ff4757;
+                    }
+                    
+                    .notification i:first-child {
+                        color: var(--primary-green);
+                        font-size: 1.2rem;
+                    }
+                    
+                    .notification.error i:first-child {
+                        color: #ff4757;
+                    }
+                    
+                    .notification-close {
+                        background: none;
+                        border: none;
+                        cursor: pointer;
+                        color: #666;
+                        margin-left: auto;
+                    }
+                    
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove après 5 secondes
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
